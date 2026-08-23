@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Robotics post — learn robotics, build intelligent machines.">
+  <meta name="theme-color" content="#0a0e1a">
+  <title>Post — Robotics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     NAVBAR (links back to index.html)
+═══════════════════════════════════════════════════════════ -->
+<nav class="navbar" id="navbar" aria-label="Main navigation">
+  <div class="nav-container">
+    <a href="index.html#home" class="nav-logo" aria-label="Robotics Home">
+      <span class="nav-logo__icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="13" width="14" height="12" rx="2"/>
+          <rect x="12" y="6" width="8" height="7" rx="1"/>
+          <circle cx="13" cy="18" r="1.5" fill="currentColor" stroke="none"/>
+          <circle cx="19" cy="18" r="1.5" fill="currentColor" stroke="none"/>
+          <line x1="13" y1="25" x2="11" y2="28"/>
+          <line x1="19" y1="25" x2="21" y2="28"/>
+          <line x1="9" y1="17" x2="6" y2="17"/>
+          <line x1="23" y1="17" x2="26" y2="17"/>
+          <circle cx="16" cy="6" r="1.5"/>
+        </svg>
+      </span>
+      <span class="nav-logo__text">ROBOTICS</span>
+    </a>
+
+    <ul class="nav-links" id="nav-links" role="list">
+      <li><a href="index.html#home"      class="nav-link" data-section="home">Home</a></li>
+      <li><a href="index.html#courses"   class="nav-link" data-section="courses">Courses</a></li>
+      <li><a href="index.html#history"   class="nav-link" data-section="history">History</a></li>
+      <li><a href="index.html#equipment" class="nav-link" data-section="equipment">Equipment</a></li>
+      <li><a href="index.html#hardware"  class="nav-link" data-section="hardware">Hardware</a></li>
+      <li><a href="index.html#topics"    class="nav-link" data-section="topics">Topics</a></li>
+      <li><a href="index.html#posts"     class="nav-link active" data-section="posts">Posts</a></li>
+      <li><a href="index.html#about"     class="nav-link" data-section="about">About</a></li>
+      <li><a href="index.html#contact"   class="nav-link" data-section="contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="nav-search-btn" id="nav-search-btn" aria-label="Open search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SEARCH MODAL
+═══════════════════════════════════════════════════════════ -->
+<div class="search-modal" id="search-modal" role="dialog" aria-label="Search" aria-modal="true">
+  <button class="search-modal__close" id="search-close" aria-label="Close search">&times;</button>
+  <div class="search-modal__container">
+    <div class="search-modal__input-wrapper">
+      <svg class="search-modal__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="text" class="search-modal__input" id="search-input"
+             placeholder="Search courses, equipment, posts…" autocomplete="off" aria-label="Search">
+    </div>
+    <div class="search-modal__results" id="search-results" role="listbox" aria-label="Search results"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     POST CONTENT (populated by posts.js)
+═══════════════════════════════════════════════════════════ -->
+<main class="post-detail" id="post-detail" aria-live="polite">
+  <!-- JS will insert post content here based on ?slug= URL parameter -->
+  <!-- Loading indicator shown until JS runs -->
+  <div style="text-align:center; padding: 80px 20px; color: var(--color-text-secondary);">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="rgba(0,212,255,0.4)" stroke-width="1.5" style="margin-bottom:16px;">
+      <circle cx="12" cy="12" r="10"/>
+      <polyline points="12 6 12 12 16 14"/>
+    </svg>
+    <p>Loading post…</p>
+  </div>
+</main>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a href="index.html#home" class="footer__logo">
+          <svg class="footer__logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="13" width="14" height="12" rx="2"/>
+            <rect x="12" y="6" width="8" height="7" rx="1"/>
+            <circle cx="13" cy="18" r="1.5" fill="currentColor" stroke="none"/>
+            <circle cx="19" cy="18" r="1.5" fill="currentColor" stroke="none"/>
+            <line x1="13" y1="25" x2="11" y2="28"/>
+            <line x1="19" y1="25" x2="21" y2="28"/>
+          </svg>
+          ROBOTICS
+        </a>
+        <p class="footer__description">A comprehensive robotics education platform bringing together free courses, hardware guides, and technical content for learners at every level.</p>
+      </div>
+      <div>
+        <p class="footer__title">Quick Links</p>
+        <ul class="footer__links">
+          <li><a href="index.html#home"      class="footer__link">Home</a></li>
+          <li><a href="index.html#courses"   class="footer__link">Courses</a></li>
+          <li><a href="index.html#history"   class="footer__link">History</a></li>
+          <li><a href="index.html#equipment" class="footer__link">Equipment</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__title">Resources</p>
+        <ul class="footer__links">
+          <li><a href="index.html#hardware" class="footer__link">Hardware</a></li>
+          <li><a href="index.html#topics"   class="footer__link">Topics</a></li>
+          <li><a href="index.html#posts"    class="footer__link">Posts</a></li>
+          <li><a href="index.html#about"    class="footer__link">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__title">Connect</p>
+        <ul class="footer__links">
+          <li>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfHs4OK6VQDh2G-jXmY5cWg1J2j-qNoDkwCTIkx3Ny3mi-X6Q/viewform?usp=dialog"
+               target="_blank" rel="noopener noreferrer" class="footer__link">Get in Touch</a>
+          </li>
+          <li><a href="#" class="footer__link">GitHub</a></li>
+          <li><a href="#" class="footer__link">YouTube</a></li>
+          <li><a href="#" class="footer__link">Discord</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copyright">&copy; 2026 Robotics Platform. All rights reserved.</p>
+      <p class="footer__tagline">Built for robotics enthusiasts</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/posts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
